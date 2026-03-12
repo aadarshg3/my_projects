@@ -1,0 +1,102 @@
+--- BEFORE
++++ AFTER
+@@ -1 +1,99 @@
+-{"error":{"message":"Server error","details":"Error on line 8: invalid value for: as-num in /templates/template/vpn/vpn-instance/router/bgp/as-num\n","code":"REST0001"}}+  system
++   device-model          vedge-CSR-1000v
++   host-name             cEdge4-1
++   system-ip             1.1.4.2
++   site-id               4
++   port-offset           1
++   admin-tech-on-failure
++   sp-organization-name  SDWAN-LAB-01
++   organization-name     SDWAN-LAB-01
++   device-version        16.12.04a.0.9
++   console-baud-rate     19200
++   vbond 192.168.10.200 port 12346
++   logging
++    disk
++     enable
++    !
++   !
++  !
++  bfd
++  omp
++   no shutdown
++   graceful-restart
++   advertise connected
++   advertise static
++   ipv6-advertise connected
++   ipv6-advertise static
++  !
++  vpn 0
++   interface GigabitEthernet1
++    ip address 10.1.15.15/24
++    tunnel-interface
++     encapsulation gre
++     encapsulation ipsec
++     color lte
++     no allow-service bgp
++     allow-service dhcp
++     allow-service dns
++     allow-service icmp
++     no allow-service sshd
++     no allow-service netconf
++     no allow-service ntp
++     no allow-service ospf
++     no allow-service ospfv3
++     no allow-service stun
++     allow-service https
++     no allow-service snmp
++    !
++    autonegotiate
++    no shutdown
++   !
++   ip route 0.0.0.0/0 10.1.15.13
++  !
++  vpn 10
++   interface GigabitEthernet2.10
++    description "PEPguest Subinterface GigE2.10"
++    ip address 172.16.10.1/24
++    no shutdown
++   !
++  !
++  vpn 20
++   name PEPiNET
++   interface GigabitEthernet2.20
++    description "PEPiNET Subinterface GigE2.20"
++    ip address 172.16.20.1/24
++    no shutdown
++   !
++  !
++  vpn 30
++   name Corporate
++   router
++    bgp 65001
++     router-id 10.30.0.1
++     neighbor 10.30.0.2
++      no shutdown
++      remote-as 65002
++     !
++    !
++   !
++   interface GigabitEthernet2.30
++    description "Corporate Subinterface GigE2.30"
++    ip address 10.30.0.1/24
++    no shutdown
++   !
++  !
++  vpn 512
++  !
++  aaa
++   server-auth-order local
++   user admin
++    password  $6$wRoUVQ==$Ujj8J/h2llpidWIrhayO.FRiixbJ9LFqVmxIQTMCLFoIRKuQhb.JLPMzEKMybdXz5OYBwgtxQMQsFeI1BbNmJ.
++    secret    $9$3V6L3V6L2VUI2k$ysPnXOdg8RLj9KgMdmfHdSHkdaMmiHzGaUpcqH6pfTo
++    privilege 15
++   !
++  !
++  global
++   services-global services-ip cdp true
++  !
++ !
++!

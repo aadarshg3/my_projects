@@ -1,0 +1,59 @@
+# SD-WAN Automation Config — UC3 Final
+# All IDs confirmed from uc3_builder.py run on 2026-03-07
+
+vmanage:
+  host: "https://192.168.10.205"
+  username: "admin"
+  # Password is never stored here — entered at runtime via getpass
+
+device:
+  template_id: "34b13e69-ac5b-4c63-991c-228aad43a5e8"  # LAB-cEdge-UC3-Template
+  uuid:        "CSR-EE080916-143D-F993-35EF-94F0ADD2BA52"  # cEdge4-1
+  hostname:    "cEdge4-1"
+  system_ip:   "1.1.4.2"
+  site_id:     "4"
+
+# ── Use Case 1: Tracker + NAT ─────────────────────────────────────────────────
+use_case_1:
+  tracker_template_id: "TRACKER_TEMPLATE_ID_HERE"
+  nat_template_id:     "NAT_TEMPLATE_ID_HERE"
+  input_variables: {}
+
+# ── Use Case 2: Zscaler SIG Tunnel ───────────────────────────────────────────
+use_case_2:
+  sig_template_id:          "SIG_TEMPLATE_ID_HERE"
+  cisco_sig_credentials_id: "CISCO_SIG_CRED_ID_HERE"
+  input_variables:
+    vpn_sig_if_ipv4_address:           "10.1.1.1/30"
+    vpn_sig_tunnel_source_interface:   "GigabitEthernet1"
+
+# ── Use Case 3: Service VPN + BGP ────────────────────────────────────────────
+# Variable keys below match the EXACT vManage keys confirmed by debug_inputs.py
+use_case_3:
+
+  pepguest:
+    vpn_template_id:          "fa9ae4e2-e5dd-4e6c-9f40-ec20f2fd5bec"  # LAB-PEPguest-VPN10
+    subinterface_template_id: "85f72f9a-4050-4cc9-bd67-e1a5317d8601"  # LAB-PEPguest-VPN10-Subif
+    variables:
+      pepguest_if_name:    "GigabitEthernet2.10"
+      pepguest_ip_address: "172.16.10.1/24"
+
+  pepinet:
+    vpn_template_id:          "14251004-0183-4e85-bce9-cd5bb0aa0294"  # LAB-PEPiNET-VPN20
+    subinterface_template_id: "b7e1174c-e580-40f6-9216-7b2f046fa80f"  # LAB-PEPiNET-VPN20-Subif
+    variables:
+      pepinet_if_name:    "GigabitEthernet2.20"
+      pepinet_ip_address: "172.16.20.1/24"
+
+  corporate:
+    vpn_template_id:          "de982ec3-e53d-48ac-be4d-56ee981c378b"  # LAB-Corporate-VPN30
+    subinterface_template_id: "f43dd169-7008-4de7-8690-bb2ebbce811e"  # LAB-Corporate-VPN30-Subif
+    bgp_template_id:          "a6889396-dd67-4c29-9050-922b24098474"  # LAB-Corporate-BGP
+    variables:
+      corporate_if_name:    "GigabitEthernet2.30"
+      corporate_ip_address: "10.30.0.1/24"
+    bgp_variables:
+      bgp_local_as:            "65001"
+      bgp_router_id:           "10.30.0.1"
+      bgp_neighbor_address:    "10.30.0.2"
+      bgp_neighbor_remote_as:  "65002"

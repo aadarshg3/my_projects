@@ -1,0 +1,5 @@
+--- BEFORE
++++ AFTER
+@@ -1 +1,2 @@
+-{"error":{"type":"error","message":"Failed to create template preview.","details":"Failed to create device configuration","code":"MTEMP0013"}}+# POST-CONFIG PREVIEW FAILED
++# {"error":{"type":"error","message":"Failed to create template preview.","details":"Failed to create device configuration","code":"MTEMP0013"}}

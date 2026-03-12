@@ -1,0 +1,1 @@
+{"error":{"message":"Server error","details":"Error on line 8: invalid value for: as-num in /templates/template/vpn/vpn-instance/router/bgp/as-num\n","code":"REST0001"}}

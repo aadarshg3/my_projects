@@ -1,0 +1,81 @@
+{
+  "templateName": "LAB-cEdge-UC3-Template",
+  "templateDescription": "cEdge UC3 \u2014 PEPguest + PEPiNET + Corporate + BGP",
+  "deviceType": "vedge-CSR-1000v",
+  "configType": "template",
+  "factoryDefault": false,
+  "policyId": "",
+  "featureTemplateUidRange": [],
+  "generalTemplates": [
+    {
+      "templateId": "84f6a1dc-3be3-4e60-8ecc-a14962c6bce7",
+      "templateType": "cisco_system"
+    },
+    {
+      "templateId": "547890dd-fb30-470c-9e3a-150233579f02",
+      "templateType": "cisco_bfd"
+    },
+    {
+      "templateId": "5de5b867-f254-430e-afb6-3b31cc130d5d",
+      "templateType": "cisco_omp"
+    },
+    {
+      "templateId": "13d00491-f63f-4d55-8018-c88967cb9515",
+      "templateType": "cedge_aaa"
+    },
+    {
+      "templateId": "a27c481d-22c6-4025-b430-afc92d2acc27",
+      "templateType": "cedge_global"
+    },
+    {
+      "templateId": "3b99bccf-48e8-4d77-800e-393f930d1064",
+      "templateType": "cisco_vpn",
+      "subTemplates": [
+        {
+          "templateId": "6375cfc8-0e84-4abf-b6ac-2a66f1333a22",
+          "templateType": "cisco_vpn_interface"
+        }
+      ]
+    },
+    {
+      "templateId": "0ed03a91-4a7e-45cd-96df-39f0319b3a3c",
+      "templateType": "cisco_vpn"
+    },
+    {
+      "templateId": "fa9ae4e2-e5dd-4e6c-9f40-ec20f2fd5bec",
+      "templateType": "cisco_vpn",
+      "subTemplates": [
+        {
+          "templateId": "6901a136-c722-4f84-b027-73a2b77b248e",
+          "templateType": "cisco_vpn_interface"
+        }
+      ]
+    },
+    {
+      "templateId": "14251004-0183-4e85-bce9-cd5bb0aa0294",
+      "templateType": "cisco_vpn",
+      "subTemplates": [
+        {
+          "templateId": "7925b290-bbce-4e3b-9b9e-243f94861023",
+          "templateType": "cisco_vpn_interface"
+        }
+      ]
+    },
+    {
+      "templateId": "de982ec3-e53d-48ac-be4d-56ee981c378b",
+      "templateType": "cisco_vpn",
+      "subTemplates": [
+        {
+          "templateId": "171bac18-c690-4a1a-88e4-8f750377e501",
+          "templateType": "cisco_vpn_interface"
+        },
+        {
+          "templateId": "a6889396-dd67-4c29-9050-922b24098474",
+          "templateType": "cisco_bgp"
+        }
+      ]
+    }
+  ],
+  "templateId": "34b13e69-ac5b-4c63-991c-228aad43a5e8",
+  "templateClass": "cedge"
+}
